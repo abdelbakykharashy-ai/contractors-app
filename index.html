@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+<title>نظام متابعة المقاولين</title>
+<meta name="theme-color" content="#22384F">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="المقاولين">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+  html,body{margin:0;height:100%;background:#22384F;overflow:hidden;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+  /* التطبيق نفسه (Google Apps Script) بيتعرض هنا ملء الشاشة */
+  #app{position:fixed;inset:0;width:100%;height:100%;border:0;background:#ECEFF3;
+       padding-top:env(safe-area-inset-top);box-sizing:border-box}
+  #splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#22384F;color:#fff;transition:opacity .35s}
+  #splash img{width:96px;height:96px;border-radius:22px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+  #splash b{font-size:20px}
+  #splash small{opacity:.7}
+  .spin{width:28px;height:28px;border:3px solid rgba(255,255,255,.25);border-top-color:#B7472A;border-radius:50%;animation:s 1s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+  #offline{display:none;position:fixed;inset:0;background:#22384F;color:#fff;align-items:center;justify-content:center;flex-direction:column;gap:12px;text-align:center;padding:24px}
+  #offline button{background:#B7472A;color:#fff;border:0;border-radius:8px;padding:10px 22px;font-size:15px;font-family:inherit}
+</style>
+</head>
+<body>
+<iframe id="app" title="نظام متابعة المقاولين" allow="clipboard-read; clipboard-write; downloads"></iframe>
+<div id="splash"><img src="icons/icon-192.png" alt=""><b>نظام متابعة المقاولين</b><div class="spin"></div><small>جارٍ التحميل…</small></div>
+<div id="offline"><b style="font-size:18px">لا يوجد اتصال بالإنترنت</b><span>التطبيق يحتاج اتصالًا لعرض البيانات وحفظها.</span><button onclick="location.reload()">إعادة المحاولة</button></div>
+<script>
+  // ⚠️ لو عملت Deploy جديد بلينك مختلف، غيّر اللينك ده بس
+  const APP_URL = 'https://script.google.com/macros/s/AKfycbz_4rUxarvR8POvHZFt7YB9JCY8yokevxFHzYqGw0CY5vkNXWDpqJNVpRgk_lKEPsqe/exec';
+  const frame = document.getElementById('app'), splash = document.getElementById('splash');
+  if (!navigator.onLine) document.getElementById('offline').style.display = 'flex';
+  frame.addEventListener('load', () => { splash.style.opacity = '0'; setTimeout(() => splash.remove(), 400); });
+  frame.src = APP_URL;
+  setTimeout(() => { if (document.body.contains(splash)) { splash.style.opacity = '0'; setTimeout(() => splash.remove(), 400); } }, 12000);
+  window.addEventListener('offline', () => document.getElementById('offline').style.display = 'flex');
+  window.addEventListener('online', () => location.reload());
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
