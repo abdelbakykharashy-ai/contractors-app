@@ -1,6 +1,6 @@
 // Service worker بسيط: بيخزّن "غلاف" التطبيق بس (الصفحة والأيقونات) عشان
 // التطبيق يتثبّت ويفتح بسرعة. البيانات نفسها دايمًا من Google Apps Script مباشرة.
-const CACHE = 'contractors-shell-v2';
+const CACHE = 'contractors-shell-v3';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {

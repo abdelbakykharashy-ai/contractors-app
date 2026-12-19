@@ -41,6 +41,11 @@
   setTimeout(() => { if (document.body.contains(splash)) { splash.style.opacity = '0'; setTimeout(() => splash.remove(), 400); } }, 12000);
   window.addEventListener('offline', () => document.getElementById('offline').style.display = 'flex');
   window.addEventListener('online', () => location.reload());
+  // تسجيل الخروج: التطبيق بيطلب إعادة تحميل الإطار علشان يرجع لصفحة الدخول
+  window.addEventListener('message', e => {
+    if (!/(\.googleusercontent\.com|script\.google\.com)$/.test(new URL(e.origin).hostname)) return;
+    if (e.data && e.data.type === 'lrw-reload') frame.src = APP_URL + (APP_URL.includes('?') ? '&' : '?') + 't=' + Date.now();
+  });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
